@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "我的校园我做主",
+    "navigationBarBackgroundColor": "#49b9d6",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#dff8ff",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

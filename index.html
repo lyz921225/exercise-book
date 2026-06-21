@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>二年级我的校园我做主</title>
+  <style>
+    :root {
+      --bg1: #c9f4ff;
+      --bg2: #eefcf8;
+      --card: rgba(255, 255, 255, 0.92);
+      --text: #234e60;
+      --primary: #1ca8c4;
+      --good: #2fb96d;
+      --bad: #ef6262;
+      --shadow: 0 16px 40px rgba(28, 119, 151, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 244, 160, 0.85), rgba(255, 244, 160, 0) 26%),
+        linear-gradient(180deg, var(--bg1) 0%, #f7fdff 54%, var(--bg2) 100%);
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .cover {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      padding: 28px 26px;
+      color: #fff;
+      background: linear-gradient(135deg, #1597c0 0%, #24bdad 48%, #7acb54 100%);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #147083;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .cover h1 {
+      margin: 16px 0 8px;
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.1;
+    }
+
+    .cover h2, .cover p {
+      margin: 0;
+      font-size: clamp(18px, 2.8vw, 24px);
+      font-weight: 700;
+    }
+
+    .cover::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -110px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .doll-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .doll-card {
+      border: 0;
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      padding: 18px 12px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .doll-card:hover { transform: translateY(-2px); }
+    .doll-card img { width: min(100%, 180px); height: auto; display: block; }
+    .doll-name { font-size: 20px; font-weight: 800; }
+
+    .color-0 { background: #fff; }
+    .color-1 { background: #fff8d9; }
+    .color-2 { background: #ecfff1; }
+    .color-3 { background: #f2f0ff; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .icon-btn, .secondary-action, .primary-action, .choice {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .icon-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.9);
+      box-shadow: 0 8px 20px rgba(28, 119, 151, 0.12);
+      font-size: 34px;
+      color: var(--text);
+    }
+
+    .top-title {
+      flex: 1;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .question-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .question-bg {
+      width: 100%;
+      display: block;
+    }
+
+    .helper-doll {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      width: 122px;
+      height: 122px;
+      object-fit: contain;
+    }
+
+    .question-text {
+      margin-top: 14px;
+      padding: 18px 18px;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 18px;
+      font-size: 19px;
+      line-height: 1.55;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(28, 119, 151, 0.1);
+    }
+
+    .choices {
+      margin-top: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .choice {
+      min-height: 78px;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      background: rgba(255,255,255,.95);
+      box-shadow: 0 10px 22px rgba(28, 119, 151, 0.10);
+      border: 3px solid #fff;
+    }
+
+    .choice-key {
+      flex: 0 0 46px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: #29a9c8;
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .choice-text {
+      flex: 1;
+      font-size: 18px;
+      line-height: 1.42;
+      font-weight: 700;
+    }
+
+    .choice.right { border-color: #3fca7a; background: #ecfff4; }
+    .choice.right .choice-key { background: var(--good); }
+    .choice.wrong { border-color: #ff8b8b; background: #fff1f1; }
+    .choice.wrong .choice-key { background: var(--bad); }
+
+    .result {
+      margin-top: 14px;
+      padding: 20px 18px;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+    .result.right { background: #e8fff2; }
+    .result.wrong { background: #fff2ea; }
+    .result-title { font-size: 28px; font-weight: 900; }
+    .result-text { margin-top: 8px; font-size: 18px; line-height: 1.5; font-weight: 700; }
+    .explain-img { width: 100%; display: block; margin-top: 14px; border-radius: 16px; }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .primary-action, .secondary-action {
+      min-height: 56px;
+      border-radius: 16px;
+      font-size: 18px;
+      font-weight: 900;
+    }
+    .primary-action { color: #fff; background: var(--primary); }
+    .secondary-action { color: var(--text); background: #fff; }
+
+    .hint {
+      margin-top: 14px;
+      color: rgba(35, 78, 96, 0.8);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .page { padding: 14px; }
+      .doll-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .doll-name { font-size: 18px; }
+      .choice-text, .result-text, .question-text { font-size: 16px; }
+      .top-title { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="cover">
+      <div class="pill">二年级</div>
+      <h1>我的校园我做主</h1>
+      <p>我是 AI 小主人</p>
+    </section>
+
+    <section id="homeScreen" class="screen active">
+      <div class="doll-grid" id="dollGrid"></div>
+      <div class="hint">点一个水娃娃开始答题</div>
+    </section>
+
+    <section id="quizScreen" class="screen">
+      <div class="topbar">
+        <button class="icon-btn" id="backBtn" aria-label="返回首页">‹</button>
+        <div class="top-title" id="quizTitle">第一关</div>
+        <div style="width:46px"></div>
+      </div>
+
+      <div class="question-card">
+        <img id="questionBg" class="question-bg" alt="题目背景" />
+        <img id="helperDoll" class="helper-doll" alt="水娃娃" />
+      </div>
+
+      <div class="question-text" id="questionText"></div>
+      <div class="choices" id="choices"></div>
+      <div id="resultBox" class="result" style="display:none;"></div>
+    </section>
+  </div>
+
+  <audio id="correctAudio" src="./miniprogram/assets/audio/correct.wav" preload="auto"></audio>
+  <audio id="wrongAudio" src="./miniprogram/assets/audio/wrong.wav" preload="auto"></audio>
+
+  <script>
+    const questions = [
+      {
+        id: 1,
+        name: "1",
+        mascot: "./miniprogram/assets/mascots/water-1.png",
+        image: "./miniprogram/assets/questions/q1-1.jpg",
+        explainImage: "./miniprogram/assets/questions/q1-2.jpg",
+        question: "太阳、天气会影响花草树木的生长，下列哪句古诗写出了太阳照耀下荷花的美景？",
+        answer: "A",
+        options: [
+          { key: "A", text: "接天莲叶无穷碧，映日荷花别样红。" },
+          { key: "B", text: "碧玉妆成一树高，万条垂下绿丝绦。" },
+          { key: "C", text: "莫愁前路无知己，天下谁人不识君。" },
+          { key: "D", text: "春种一粒粟，秋收万颗子。" }
+        ]
+      },
+      {
+        id: 2,
+        name: "2",
+        mascot: "./miniprogram/assets/mascots/water-2.png",
+        image: "./miniprogram/assets/questions/q2-1.jpg",
+        explainImage: "./miniprogram/assets/questions/q2-2.jpg",
+        question: "春天，万物复苏杨柳依依，莺雀四处飞舞，符合该景象的诗句是？",
+        answer: "C",
+        options: [
+          { key: "A", text: "碧玉妆成一树高，万条垂下绿丝绦。" },
+          { key: "B", text: "接天莲叶无穷碧，映日荷花别样红。" },
+          { key: "C", text: "草长莺飞二月天，拂堤杨柳醉春烟。" },
+          { key: "D", text: "野火烧不尽，春风吹又生。" }
+        ]
+      },
+      {
+        id: 3,
+        name: "3",
+        mascot: "./miniprogram/assets/mascots/water-3.png",
+        image: "./miniprogram/assets/questions/q3-1.jpg",
+        explainImage: "./miniprogram/assets/questions/q3-2.jpg",
+        question: "背诵《咏柳》，选择春风的形成原因。",
+        answer: "B",
+        options: [
+          { key: "A", text: "水汽凝结" },
+          { key: "B", text: "空气流动" },
+          { key: "C", text: "树叶摆动" }
+        ]
+      },
+      {
+        id: 4,
+        name: "4",
+        mascot: "./miniprogram/assets/mascots/water-4.png",
+        image: "./miniprogram/assets/questions/q4-1.jpg",
+        explainImage: "./miniprogram/assets/questions/q4-2.jpg",
+        question: "“忙趁东风放纸鸢”，春风既能吹起风筝，也能帮助蝴蝶做什么？",
+        answer: "A",
+        options: [
+          { key: "A", text: "借力飞行" },
+          { key: "B", text: "快速产卵" },
+          { key: "C", text: "变成幼虫" }
+        ]
+      }
+    ];
+
+    const els = {
+      home: document.getElementById('homeScreen'),
+      quiz: document.getElementById('quizScreen'),
+      dollGrid: document.getElementById('dollGrid'),
+      quizTitle: document.getElementById('quizTitle'),
+      questionBg: document.getElementById('questionBg'),
+      helperDoll: document.getElementById('helperDoll'),
+      questionText: document.getElementById('questionText'),
+      choices: document.getElementById('choices'),
+      resultBox: document.getElementById('resultBox'),
+      backBtn: document.getElementById('backBtn'),
+      correctAudio: document.getElementById('correctAudio'),
+      wrongAudio: document.getElementById('wrongAudio')
+    };
+
+    let currentQuestion = null;
+    let answered = false;
+
+    function showScreen(name) {
+      els.home.classList.toggle('active', name === 'home');
+      els.quiz.classList.toggle('active', name === 'quiz');
+    }
+
+    function renderHome() {
+      els.dollGrid.innerHTML = questions.map((q, index) => `
+        <button class="doll-card color-${index}" data-id="${q.id}">
+          <img src="${q.mascot}" alt="${q.name}">
+          <div class="doll-name">${q.name}</div>
+        </button>
+      `).join('');
+
+      els.dollGrid.querySelectorAll('.doll-card').forEach(btn => {
+        btn.addEventListener('click', () => openQuestion(Number(btn.dataset.id)));
+      });
+    }
+
+    function openQuestion(id) {
+      currentQuestion = questions.find(q => q.id === id);
+      answered = false;
+      els.quizTitle.textContent = currentQuestion.name;
+      els.questionBg.src = currentQuestion.image;
+      els.helperDoll.src = currentQuestion.mascot;
+      els.questionText.textContent = currentQuestion.question;
+      els.resultBox.style.display = 'none';
+      els.choices.innerHTML = currentQuestion.options.map(opt => `
+        <button class="choice" data-key="${opt.key}">
+          <div class="choice-key">${opt.key}</div>
+          <div class="choice-text">${opt.text}</div>
+        </button>
+      `).join('');
+
+      els.choices.querySelectorAll('.choice').forEach(btn => {
+        btn.addEventListener('click', () => chooseOption(btn.dataset.key, btn));
+      });
+
+      showScreen('quiz');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function chooseOption(key, button) {
+      if (answered) return;
+      answered = true;
+      const right = key === currentQuestion.answer;
+      const choiceButtons = [...els.choices.querySelectorAll('.choice')];
+
+      choiceButtons.forEach(btn => {
+        const k = btn.dataset.key;
+        if (k === currentQuestion.answer) btn.classList.add('right');
+        if (k === key && !right) btn.classList.add('wrong');
+        btn.disabled = true;
+      });
+
+      const audio = right ? els.correctAudio : els.wrongAudio;
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+
+      els.resultBox.style.display = 'block';
+      els.resultBox.className = `result ${right ? 'right' : 'wrong'}`;
+      els.resultBox.innerHTML = right ? `
+        <div class="result-title">答对啦！</div>
+        <div class="result-text">你顺利完成了这道挑战。</div>
+        <img class="explain-img" src="${currentQuestion.explainImage}" alt="讲解图">
+        <div class="actions">
+          <button class="primary-action" id="backHomeBtn">换一个水娃娃</button>
+          <button class="secondary-action" id="retryBtn">再做一次</button>
+        </div>
+      ` : `
+        <div class="result-title">再想一想</div>
+        <div class="result-text">正确答案是 ${currentQuestion.answer}。</div>
+        <img class="explain-img" src="${currentQuestion.explainImage}" alt="讲解图">
+        <div class="actions">
+          <button class="primary-action" id="backHomeBtn">换一个水娃娃</button>
+          <button class="secondary-action" id="retryBtn">再做一次</button>
+        </div>
+      `;
+
+      document.getElementById('backHomeBtn').addEventListener('click', goHome);
+      document.getElementById('retryBtn').addEventListener('click', () => openQuestion(currentQuestion.id));
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      currentQuestion = null;
+      answered = false;
+      showScreen('home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    els.backBtn.addEventListener('click', goHome);
+    renderHome();
+  </script>
+</body>
+</html>
