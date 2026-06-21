@@ -1,0 +1,62 @@
+<view class="page">
+  <view wx:if="{{screen === 'home'}}" class="home">
+    <view class="cover">
+      <view class="stage">二年级</view>
+      <view class="title">我的校园我做主</view>
+      <view class="mission">我是 AI 小主人</view>
+    </view>
+
+    <view class="doll-grid">
+      <button
+        wx:for="{{questions}}"
+        wx:key="id"
+        class="doll-card color-{{index}}"
+        data-id="{{item.id}}"
+        bindtap="selectQuestion"
+        hover-class="doll-card-hover"
+      >
+        <image class="doll-img" src="{{item.mascot}}" mode="aspectFit" />
+        <view class="doll-name">{{item.name}}</view>
+      </button>
+    </view>
+  </view>
+
+  <view wx:else class="quiz">
+    <view class="topbar">
+      <button class="icon-btn" bindtap="goHome" aria-label="返回首页">‹</button>
+      <view class="top-title">{{current.name}}</view>
+      <view class="top-spacer"></view>
+    </view>
+
+    <view class="question-card">
+      <image class="question-bg" src="{{current.image}}" mode="widthFix" />
+      <image class="helper-doll" src="{{current.mascot}}" mode="aspectFit" />
+    </view>
+
+    <view class="question-text">{{current.question}}</view>
+
+    <view class="choices">
+      <button
+        wx:for="{{current.options}}"
+        wx:key="key"
+        class="choice {{answered && item.key === current.answer ? 'choice-right' : ''}} {{answered && item.key === selectedOption && item.key !== current.answer ? 'choice-wrong' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="chooseOption"
+        disabled="{{answered}}"
+      >
+        <view class="choice-key">{{item.key}}</view>
+        <view class="choice-text">{{item.text}}</view>
+      </button>
+    </view>
+
+    <view wx:if="{{answered}}" class="result {{isCorrect ? 'result-right' : 'result-wrong'}}">
+      <view class="result-title">{{isCorrect ? '答对啦！' : '再想一想'}}</view>
+      <view class="result-text">{{isCorrect ? '你顺利完成了这道挑战。' : '正确答案是 ' + current.answer + '。'}}</view>
+      <image class="explain-img" src="{{current.explainImage}}" mode="widthFix" />
+      <view class="actions">
+        <button class="primary-action" bindtap="goHome">换一个水娃娃</button>
+        <button class="secondary-action" bindtap="retry">再做一次</button>
+      </view>
+    </view>
+  </view>
+</view>
